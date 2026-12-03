@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap is loaded online; the dashboard also works with the custom CSS below. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>Smart<span class="brand-light">Analytics</span></span></div>
+      <p class="menu-label">WORKSPACE</p>
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#analytics"><span>▥</span> Analytics</a>
+      <a class="nav-link" href="#reports"><span>▤</span> Reports</a>
+      <a class="nav-link" href="#activity"><span>◷</span> Activity</a>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Your dashboard is ready to explore.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">SA</div>
+          <div><strong>Sample Admin</strong><small>Administrator</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">WORKSPACE / OVERVIEW</span><h1>Dashboard overview</h1></div>
+        <div class="top-actions"><span class="live-dot">● Live demo</span><button class="theme-button" id="themeToggle" aria-label="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Welcome back, Admin 👋</h2><p>Here is what's happening with your workspace today.</p></div>
+        <button class="primary-button" id="reportButton">＋ Generate report</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Key statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total users</span><span class="stat-icon purple">♙</span></div><div class="stat-value" id="usersValue">12,840</div><div class="stat-foot"><span class="positive">↗ 12.8%</span><span>vs. last month</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Revenue</span><span class="stat-icon blue">₹</span></div><div class="stat-value">₹ 8,42,500</div><div class="stat-foot"><span class="positive">↗ 8.2%</span><span>vs. last month</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Active sessions</span><span class="stat-icon green">◉</span></div><div class="stat-value">2,456</div><div class="stat-foot"><span class="positive">↗ 5.4%</span><span>vs. last month</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Conversion rate</span><span class="stat-icon orange">％</span></div><div class="stat-value">4.86%</div><div class="stat-foot"><span class="negative">↘ 0.6%</span><span>vs. last month</span></div></article>
+      </section>
+
+      <section class="charts-grid" id="analytics">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>Performance overview</h3><p>Monthly activity across your workspace</p></div><select id="periodSelect" aria-label="Chart period"><option value="year">This year</option><option value="half">Last 6 months</option></select></div>
+          <div class="chart-wrap"><canvas id="performanceChart"></canvas></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>User distribution</h3><p>Audience by category</p></div><span class="subtle-tag">This month</span></div>
+          <div class="donut-wrap"><canvas id="distributionChart"></canvas></div>
+          <div class="legend"><span><i class="legend-dot dot-purple"></i>New users <b>45%</b></span><span><i class="legend-dot dot-blue"></i>Returning <b>35%</b></span><span><i class="legend-dot dot-green"></i>Other <b>20%</b></span></div>
+        </article>
+      </section>
+
+      <section class="panel activity-panel" id="activity">
+        <div class="panel-heading"><div><h3>Recent activity</h3><p>A quick look at recent workspace events</p></div><a href="#reports" class="view-all">View reports →</a></div>
+        <div class="table-responsive">
+          <table class="activity-table">
+            <thead><tr><th>EVENT</th><th>USER</th><th>DATE</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td><span class="event-icon">＋</span> New account created</td><td>Priya Sharma</td><td>Today, 10:42 AM</td><td><span class="status completed">Completed</span></td></tr>
+              <tr><td><span class="event-icon blue-event">↗</span> Monthly report generated</td><td>Rahul Verma</td><td>Today, 09:18 AM</td><td><span class="status completed">Completed</span></td></tr>
+              <tr><td><span class="event-icon orange-event">✎</span> Profile information updated</td><td>Ananya Das</td><td>Yesterday, 04:35 PM</td><td><span class="status pending">Pending</span></td></tr>
+              <tr><td><span class="event-icon">↻</span> Data synchronisation</td><td>System</td><td>Yesterday, 01:12 PM</td><td><span class="status completed">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer id="reports">© 2026 Smart Analytics Dashboard <span>Demo project · Sample data</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
